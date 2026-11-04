@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeruHub · Sistemas para tu negocio</title>
+<meta name="description" content="Facturación electrónica, notificaciones por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios.">
+<meta name="theme-color" content="#0B5D4B">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="PeruHub · Sistemas para tu negocio">
+<meta property="og:description" content="Facturación electrónica, notificaciones por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios.">
+<meta property="og:image" content="logo.png">
+<style>
+  :root {
+    --verde: #0B5D4B;
+    --verde-2: #1FA37A;
+    --menta: #BFF5E0;
+    --tinta: #0E1F1B;
+    --texto: #2B3B36;
+    --suave: #5C6F68;
+    --fondo: #F6FAF8;
+    --tarjeta: #FFFFFF;
+    --linea: #E1EBE6;
+    --radio: 18px;
+    --sombra: 0 1px 2px rgba(14,31,27,.06), 0 10px 30px rgba(14,31,27,.07);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- Cabecera ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,250,248,.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .barra { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--tinta); letter-spacing: -.01em; }
+  .marca img { width: 36px; height: 36px; border-radius: 10px; }
+  nav { display: flex; align-items: center; gap: 26px; font-size: .95rem; }
+  nav a.enlace { color: var(--suave); transition: color .15s; }
+  nav a.enlace:hover { color: var(--verde); }
+
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+    background: var(--verde); color: #fff; border: 1px solid var(--verde);
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .boton:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(11,93,75,.28); background: #0a5141; }
+  .boton.claro { background: transparent; color: var(--verde); border-color: #b9d3c9; }
+  .boton.claro:hover { background: #fff; box-shadow: var(--sombra); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 96px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px;
+    background: radial-gradient(closest-side, rgba(31,163,122,.22), transparent);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto auto -30% -15%; width: 560px; height: 560px;
+    background: radial-gradient(closest-side, rgba(191,245,224,.7), transparent);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .etiqueta {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: #E3F5EC; color: var(--verde); font-weight: 600; font-size: .85rem;
+  }
+  .etiqueta i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde-2); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 18px 0 18px; color: var(--tinta); }
+  h1 em { font-style: normal; background: linear-gradient(120deg, var(--verde), var(--verde-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.15rem; color: var(--suave); max-width: 34em; margin: 0 0 30px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* tarjeta decorativa del hero */
+  .panel {
+    background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--sombra);
+    padding: 22px; display: grid; gap: 14px;
+  }
+  .fila { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--fondo); border: 1px solid var(--linea); }
+  .fila b { color: var(--tinta); display: block; font-size: .95rem; }
+  .fila span { color: var(--suave); font-size: .85rem; }
+  .ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--verde-2), var(--verde)); color: #fff; }
+  .ico svg { width: 22px; height: 22px; }
+  .ok { margin-left: auto; font-size: .75rem; font-weight: 700; color: var(--verde); background: #E3F5EC; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 84px 0; }
+  .titulo { max-width: 40em; margin-bottom: 44px; }
+  .titulo small { color: var(--verde-2); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; color: var(--tinta); margin: 8px 0 12px; }
+  .titulo p { color: var(--suave); margin: 0; font-size: 1.05rem; }
+
+  .rejilla { display: grid; gap: 20px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .tarjeta {
+    background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 26px; box-shadow: var(--sombra); transition: transform .2s, box-shadow .2s;
+  }
+  .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(14,31,27,.06), 0 18px 40px rgba(14,31,27,.10); }
+  .tarjeta .ico { margin-bottom: 18px; }
+  .tarjeta h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--tinta); letter-spacing: -.01em; }
+  .tarjeta p { margin: 0; color: var(--suave); font-size: .96rem; }
+  .tarjeta ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; font-size: .9rem; color: var(--texto); }
+  .tarjeta li { display: flex; gap: 8px; }
+  .tarjeta li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-4.9' fill='none' stroke='%230B5D4B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+  /* rubros */
+  .rubros { background: linear-gradient(180deg, #fff, var(--fondo)); border-block: 1px solid var(--linea); }
+  .rubro { text-align: left; }
+  .rubro .emoji { font-size: 2rem; display: block; margin-bottom: 12px; }
+
+  /* pasos */
+  .paso { position: relative; padding-top: 6px; }
+  .num { font-size: 2.6rem; font-weight: 800; letter-spacing: -.04em; background: linear-gradient(120deg, var(--verde-2), var(--verde)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+  .paso h3 { margin: 10px 0 6px; font-size: 1.1rem; color: var(--tinta); }
+  .paso p { margin: 0; color: var(--suave); font-size: .96rem; }
+
+  /* dominio por empresa */
+  .dominio { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 20px 24px; border-radius: var(--radio); background: var(--tarjeta); border: 1px dashed #b9d3c9; }
+  .dominio code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: #E3F5EC; color: var(--verde); padding: 6px 12px; border-radius: 10px; font-size: .95rem; }
+  .dominio span { color: var(--suave); font-size: .95rem; }
+
+  /* contacto */
+  .cta {
+    border-radius: 28px; padding: 56px 48px; color: #fff; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--verde) 0%, #0f7d62 60%, var(--verde-2) 120%);
+    display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: center;
+  }
+  .cta::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .cta h2 { color: #fff; margin: 0 0 10px; }
+  .cta p { margin: 0; color: rgba(255,255,255,.85); font-size: 1.05rem; }
+  .cta .acciones { justify-content: flex-end; position: relative; z-index: 1; flex-direction: column; align-items: stretch; }
+  .cta .boton { background: #fff; color: var(--verde); border-color: #fff; }
+  .cta .boton.claro { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .cta .boton:hover { box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+
+  footer { padding: 36px 0 48px; color: var(--suave); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; border-top: 1px solid var(--linea); padding-top: 28px; }
+  footer .marca { font-size: 1rem; }
+  footer .marca img { width: 28px; height: 28px; border-radius: 8px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cta { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; }
+    .cta .acciones { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+  }
+  @media (max-width: 680px) {
+    nav a.enlace { display: none; }
+    section { padding: 60px 0; }
+    .hero { padding: 56px 0 64px; }
+    .g4, .g3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap barra">
+    <a class="marca" href="#inicio"><img src="logo.svg" alt="">PeruHub</a>
+    <nav>
+      <a class="enlace" href="#servicios">Servicios</a>
+      <a class="enlace" href="#rubros">Rubros</a>
+      <a class="enlace" href="#como">Cómo trabajamos</a>
+      <a class="boton" href="#contacto">Contáctanos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta"><i></i>Sistemas hechos en Perú</span>
+        <h1>Sistemas que hacen <em>andar tu negocio</em></h1>
+        <p class="lead">Facturación electrónica, avisos por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios. Todo conectado y en la nube.</p>
+        <div class="acciones">
+          <a class="boton" href="#contacto">Quiero una demo</a>
+          <a class="boton claro" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="panel" aria-hidden="true">
+        <div class="fila">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <div><b>Factura F001-00123</b><span>Enviada a SUNAT</span></div>
+          <div class="ok">Aceptada</div>
+        </div>
+        <div class="fila">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></div>
+          <div><b>Aviso por WhatsApp</b><span>Cierre del día registrado</span></div>
+          <div class="ok">Enviado</div>
+        </div>
+        <div class="fila">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <div><b>Ventas del día</b><span>Por estación y por turno</span></div>
+          <div class="ok">En vivo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Servicios ===== -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Servicios</small>
+        <h2>Lo que hacemos por tu negocio</h2>
+        <p>Cuatro soluciones que funcionan solas o juntas, según lo que necesites hoy.</p>
+      </div>
+
+      <div class="rejilla g4">
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Facturación electrónica</h3>
+          <p>Emite facturas, boletas y notas con envío automático a SUNAT, sin que tengas que hacer nada.</p>
+          <ul><li>Factura, boleta y notas</li><li>PDF de cada comprobante</li><li>Resumen diario automático</li></ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></div>
+          <h3>Notificaciones por WhatsApp</h3>
+          <p>Avisos y recordatorios a tus clientes y a tu equipo, con consentimiento y baja con un toque.</p>
+          <ul><li>Comprobantes y recordatorios</li><li>Avisos de cierre y vencimiento</li><li>También por correo y Telegram</li></ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21 8H6"/></svg></div>
+          <h3>Sistemas de ventas</h3>
+          <p>Punto de venta rápido, con caja, inventario y cierres de turno para que cada sol cuadre.</p>
+          <ul><li>Caja y medios de pago</li><li>Productos y stock</li><li>Cierre de turno y de día</li></ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <h3>Administración y reportes</h3>
+          <p>Mira cómo va tu negocio desde cualquier lugar: ventas, compras, clientes y reportes listos.</p>
+          <ul><li>Reportes por sede</li><li>Usuarios y permisos</li><li>Acceso desde el celular</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rubros ===== -->
+  <section id="rubros" class="rubros">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Rubros</small>
+        <h2>Conocemos tu tipo de negocio</h2>
+        <p>Sistemas pensados para la operación diaria de cada rubro, no plantillas genéricas.</p>
+      </div>
+
+      <div class="rejilla g3">
+        <article class="tarjeta rubro">
+          <span class="emoji">⛽</span>
+          <h3>Grifos</h3>
+          <p>Control de ventas por turno y por estación, compras de combustible, cierres y facturación electrónica.</p>
+          <ul><li>Cierres de turno y de día</li><li>Reportes por estación</li><li>Avisos al dueño y administradores</li></ul>
+        </article>
+
+        <article class="tarjeta rubro">
+          <span class="emoji">💆</span>
+          <h3>Spas</h3>
+          <p>Agenda de cabinas, clientes, servicios y productos, con cobro y comprobante en el mismo flujo.</p>
+          <ul><li>Citas y cabinas</li><li>Ficha de clientes</li><li>Venta de servicios y productos</li></ul>
+        </article>
+
+        <article class="tarjeta rubro">
+          <span class="emoji">🏋️</span>
+          <h3>Gimnasios</h3>
+          <p>Membresías, asistencia por QR, vencimientos y cumpleaños, con recordatorios automáticos por WhatsApp.</p>
+          <ul><li>Membresías y renovaciones</li><li>Ingreso por QR</li><li>Recordatorios de vencimiento</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cómo trabajamos ===== -->
+  <section id="como">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Cómo trabajamos</small>
+        <h2>De la idea a funcionando, sin enredos</h2>
+        <p>Un proceso corto y claro, con una persona que te acompaña de principio a fin.</p>
+      </div>
+
+      <div class="rejilla g3">
+        <div class="paso"><div class="num">01</div><h3>Conversamos</h3><p>Nos cuentas cómo trabajas y qué necesitas resolver. Te proponemos solo lo que te sirve.</p></div>
+        <div class="paso"><div class="num">02</div><h3>Lo ponemos en marcha</h3><p>Configuramos el sistema con tus datos, tus series y tus usuarios, y capacitamos a tu equipo.</p></div>
+        <div class="paso"><div class="num">03</div><h3>Te acompañamos</h3><p>Soporte cercano y mejoras continuas. Tu sistema crece con tu negocio.</p></div>
+      </div>
+
+      <div class="dominio">
+        <code>tunegocio.peru-hub.com</code>
+        <span>Cada negocio tiene su propia dirección web, lista para usar desde el primer día.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>¿Listo para ordenar tu negocio?</h2>
+          <p>Cuéntanos qué necesitas y te mostramos una demo con tu rubro. Sin compromiso.</p>
+        </div>
+        <div class="acciones">
+          <a class="boton" id="btn-whatsapp" href="#" hidden>Escríbenos por WhatsApp</a>
+          <a class="boton claro" id="btn-correo" href="#" hidden>Enviar un correo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="logo.svg" alt="">PeruHub</a>
+    <span>© <span id="anio"></span> PeruHub. Hecho en Perú.</span>
+  </div>
+</footer>
+
+<script>
+  // Datos de contacto: completa estos dos valores y los botones aparecen solos.
+  // WhatsApp: solo dígitos con código de país, p. ej. "51987654321".
+  var CONTACTO = { whatsapp: "51947210811", correo: "jorge.castillo.pe@gmail.com" };
+
+  document.getElementById("anio").textContent = new Date().getFullYear();
+
+  var wa = document.getElementById("btn-whatsapp");
+  var mail = document.getElementById("btn-correo");
+  if (CONTACTO.whatsapp) {
+    wa.href = "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent("Hola, quiero información sobre los sistemas de PeruHub.");
+    wa.hidden = false;
+  }
+  if (CONTACTO.correo) {
+    mail.href = "mailto:" + CONTACTO.correo + "?subject=" + encodeURIComponent("Consulta PeruHub");
+    mail.hidden = false;
+  }
+</script>
+</body>
+</html>

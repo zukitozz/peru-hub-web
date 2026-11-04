@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="PeruHub">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1FA37A"/>
+      <stop offset="1" stop-color="#0B5D4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="150" fill="url(#fondo)"/>
+  <!-- P: tallo y panza en un solo trazo -->
+  <path d="M235 460 V190 H345 a82 82 0 0 1 0 164 H235" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- nodo del hub -->
+  <circle cx="430" cy="448" r="30" fill="#BFF5E0"/>
+  <circle cx="430" cy="448" r="52" fill="none" stroke="#BFF5E0" stroke-opacity=".45" stroke-width="10"/>
+</svg>
