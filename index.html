@@ -215,6 +215,15 @@
   .resena dd { margin: 0; color: var(--tinta); font-weight: 600; }
   .rejilla-resenas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+
+  .gre { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; align-items: center; background: linear-gradient(135deg, #fff, #EEF9F4); }
+  .gre .ico { margin-bottom: 14px; }
+  .gre .flujo { display: grid; gap: 10px; }
+  .gre .flujo div { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 12px 16px; }
+  .gre .flujo b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--verde-2), var(--verde)); font-size: .9rem; }
+  .gre .flujo strong { display: block; color: var(--tinta); font-size: .95rem; }
+  .gre .flujo span { color: var(--suave); font-size: .85rem; }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -222,6 +231,7 @@
     .cifras .wrap > div { grid-template-columns: repeat(2, 1fr); }
     .cifras .item:nth-child(2) { border-right: 0; }
     .cifras .item:nth-child(-n+2) { border-bottom: 1px solid var(--linea); }
+    .gre { grid-template-columns: minmax(0, 1fr); }
     .clientes-fila, .rejilla-resenas { grid-template-columns: minmax(0, 1fr); }
     .cta { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; }
     .cta .acciones { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
@@ -260,7 +270,7 @@
       <div>
         <span class="etiqueta"><i></i>Sistemas hechos en Perú</span>
         <h1>Encuentra el sistema ideal para <em>tu negocio</em></h1>
-        <p class="lead">Facturación electrónica, avisos por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios. Todo conectado y en la nube.</p>
+        <p class="lead">Facturación electrónica, guías de remisión, avisos por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios. Todo conectado y en la nube.</p>
 
         <form class="buscador" id="buscador" aria-label="Buscar solución">
           <label><span>Tu rubro</span>
@@ -278,6 +288,7 @@
               <option value="whatsapp">Notificaciones por WhatsApp</option>
               <option value="ventas">Sistemas de ventas</option>
               <option value="admin">Administración y reportes</option>
+              <option value="gre">Guías de remisión</option>
             </select>
           </label>
           <button class="boton" type="submit">Buscar</button>
@@ -304,7 +315,7 @@
           <div><b>3</b><span>rubros atendidos</span></div>
         </div>
         <div class="etiquetas">
-          <span>Facturación electrónica</span><span>WhatsApp</span><span>Punto de venta</span><span>Reportes</span><span>Nube</span>
+          <span>Facturación electrónica</span><span>Guías de remisión</span><span>WhatsApp</span><span>Punto de venta</span><span>Reportes</span><span>Nube</span>
         </div>
         <a class="boton" href="#contacto" style="margin-top:20px;width:100%">Pedir una demo</a>
       </aside>
@@ -327,7 +338,7 @@
       <div class="titulo">
         <small>Servicios</small>
         <h2>Lo que hacemos por tu negocio</h2>
-        <p>Cuatro soluciones que funcionan solas o juntas, según lo que necesites hoy. Filtra por rubro arriba para ver lo que aplica a tu negocio.</p>
+        <p>Soluciones que funcionan solas o juntas, según lo que necesites hoy. Filtra por rubro arriba para ver lo que aplica a tu negocio.</p>
       </div>
 
       <div class="rejilla g4">
@@ -362,6 +373,20 @@
           <p>Mira cómo va tu negocio desde cualquier lugar: ventas, compras, clientes y reportes listos.</p>
           <ul><li>Reportes por sede</li><li>Usuarios y permisos</li><li>Acceso desde el celular</li></ul>
         </article>
+        <article class="tarjeta serv gre" data-s="gre" data-r="grifos">
+          <div>
+            <span class="etiqueta-tarjeta">Nuevo · Para grifos y transporte</span>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></div>
+            <h3>Guías de remisión electrónicas</h3>
+            <p>Emite la guía del remitente y la del transportista conectadas entre sí, en el orden que pide SUNAT, desde la app del chofer y del emisor.</p>
+            <ul><li>GRE remitente y GRE transportista</li><li>Factura del flete en el mismo despacho</li><li>Si un paso falla, se reanuda sin duplicar</li></ul>
+          </div>
+          <div class="flujo" aria-label="Secuencia de emisión de un despacho">
+            <div><b>1</b><p style="margin:0"><strong>Guía de remisión remitente</strong><span>La emite el grifo que recibe el combustible</span></p></div>
+            <div><b>2</b><p style="margin:0"><strong>Guía de remisión transportista</strong><span>La emite el transportista, ligada a la guía remitente</span></p></div>
+            <div><b>3</b><p style="margin:0"><strong>Factura del servicio de flete</strong><span>Se emite al grifo con la numeración de la guía</span></p></div>
+          </div>
+        </article>
         <p class="vacio" id="vacio" hidden>No encontramos una solución con ese filtro. <a href="#contacto" style="color:var(--verde);font-weight:600">Cuéntanos qué necesitas</a>.</p>
       </div>
     </div>
@@ -386,7 +411,7 @@
         <article class="tarjeta rubro">
           <h3>⛽ Grifos</h3>
           <p>Control de ventas por turno y por estación, compras de combustible, cierres y facturación electrónica.</p>
-          <ul><li>Cierres de turno y de día</li><li>Reportes por estación</li><li>Avisos al dueño y administradores</li></ul>
+          <ul><li>Cierres de turno y de día</li><li>Guías de remisión de combustible</li><li>Reportes por estación</li></ul>
         </article>
         <article class="tarjeta rubro">
           <h3>💆 Spas</h3>
@@ -411,7 +436,7 @@
         <p>Sistemas funcionando todos los días, emitiendo comprobantes y cerrando turnos.</p>
       </div>
       <div class="clientes-fila">
-        <article class="tarjeta cliente"><div class="logo">GN</div><div><h3>Grupo Nonato</h3><p>Grifos Andahuasi, Chancayllo y Mala · Facturación electrónica y reportes por estación</p></div></article>
+        <article class="tarjeta cliente"><div class="logo">GN</div><div><h3>Grupo Nonato</h3><p>Grifos Andahuasi, Chancayllo y Mala · Facturación, guías de remisión y reportes por estación</p></div></article>
         <article class="tarjeta cliente"><div class="logo">SP</div><div><h3>Spaxion</h3><p>Ventas, comprobantes electrónicos y administración</p></div></article>
       </div>
     </div>
@@ -439,10 +464,10 @@
           <h3>“Tres estaciones, un solo control”</h3>
           <blockquote>
             <p>Manejamos tres grifos y necesitábamos que la facturación electrónica funcione sin que alguien esté pendiente todo el día. Con PeruHub los comprobantes salen a SUNAT solos y puedo revisar lo que vendió cada estación sin llamar a nadie.</p>
-            <p>Cuando hemos tenido una consulta o un detalle por corregir, nos atienden directo y sin rodeos. Se nota que conocen cómo trabaja un grifo.</p>
+            <p>Cuando hemos tenido una consulta o un detalle por corregir, nos atienden directo y sin rodeos. Hasta las guías de remisión del combustible salen conectadas con la factura del transporte. Se nota que conocen cómo trabaja un grifo.</p>
           </blockquote>
           <dl>
-            <dt>Servicio</dt><dd>Facturación electrónica y reportes</dd>
+            <dt>Servicio</dt><dd>Facturación, guías de remisión y reportes</dd>
             <dt>Rubro</dt><dd>Grifos · 3 estaciones</dd>
             <dt>Valoración</dt><dd>Atención · Calidad · Cumplimiento</dd>
           </dl>
