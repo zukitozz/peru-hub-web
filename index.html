@@ -150,10 +150,79 @@
   footer .marca { font-size: 1rem; }
   footer .marca img { width: 28px; height: 28px; border-radius: 8px; }
 
+
+  /* ---------- Estilo directorio ---------- */
+  .buscador { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 10px; box-shadow: var(--sombra); max-width: 640px; }
+  .buscador label { display: grid; gap: 2px; padding: 6px 12px; border-radius: 12px; }
+  .buscador label span { font-size: .72rem; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+  .buscador select { border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--tinta); outline: none; padding: 2px 0; width: 100%; cursor: pointer; }
+  .buscador .boton { align-self: stretch; border-radius: 12px; cursor: pointer; }
+  .populares { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85rem; color: var(--suave); }
+  .chip { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; font-size: .82rem; color: var(--texto); cursor: pointer; font-family: inherit; }
+  .chip:hover { border-color: var(--verde-2); color: var(--verde); }
+
+  .perfil { background: #fff; border: 1px solid var(--linea); border-radius: 24px; box-shadow: var(--sombra); padding: 24px; }
+  .perfil-cab { display: flex; gap: 16px; align-items: center; }
+  .perfil-cab img { width: 64px; height: 64px; border-radius: 16px; }
+  .perfil-cab h3 { margin: 0; font-size: 1.25rem; color: var(--tinta); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .perfil-cab p { margin: 2px 0 0; font-size: .88rem; color: var(--suave); }
+  .insignia { font-size: .7rem; font-weight: 700; color: var(--verde); background: #E3F5EC; padding: 3px 9px; border-radius: 999px; }
+  .estrellas { color: #F5A524; letter-spacing: 2px; font-size: 1.05rem; line-height: 1; }
+  .perfil-datos { margin: 18px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .perfil-datos div { background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; padding: 12px; text-align: center; }
+  .perfil-datos b { display: block; font-size: 1.25rem; color: var(--tinta); }
+  .perfil-datos span { font-size: .75rem; color: var(--suave); }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etiquetas span { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: var(--fondo); border: 1px solid var(--linea); color: var(--texto); }
+
+  .cifras { padding: 0; margin-top: -28px; position: relative; z-index: 2; }
+  .cifras .wrap > div { background: #fff; border: 1px solid var(--linea); border-radius: 20px; box-shadow: var(--sombra); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cifras .item { padding: 22px 24px; border-right: 1px solid var(--linea); }
+  .cifras .item:last-child { border-right: 0; }
+  .cifras b { display: block; font-size: 1.9rem; letter-spacing: -.03em; color: var(--verde); line-height: 1.1; }
+  .cifras span { font-size: .88rem; color: var(--suave); }
+
+  .etiqueta-tarjeta { display: inline-block; font-size: .72rem; font-weight: 700; color: var(--verde); background: #E3F5EC; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .tarjeta.oculta { display: none; }
+  .vacio { grid-column: 1 / -1; text-align: center; color: var(--suave); padding: 24px; }
+
+  .cat { display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; text-align: left; font: inherit; width: 100%; }
+  .cat .emoji { font-size: 1.8rem; }
+  .cat b { display: block; color: var(--tinta); }
+  .cat span { font-size: .85rem; color: var(--suave); }
+  .cat .flecha { margin-left: auto; color: var(--verde-2); font-weight: 700; }
+
+  .clientes-fila { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cliente { display: flex; gap: 16px; align-items: center; }
+  .cliente .logo { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--verde-2), var(--verde)); font-size: 1.1rem; }
+  .cliente h3 { margin: 0; font-size: 1.05rem; color: var(--tinta); }
+  .cliente p { margin: 2px 0 0; font-size: .9rem; color: var(--suave); }
+
+  .resenas { background: linear-gradient(180deg, var(--fondo), #fff); border-block: 1px solid var(--linea); }
+  .resumen-res { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .resumen-res b { font-size: 2.4rem; color: var(--tinta); letter-spacing: -.03em; }
+  .resumen-res span { color: var(--suave); font-size: .92rem; }
+  .resena { display: flex; flex-direction: column; gap: 14px; }
+  .resena-cab { display: flex; gap: 14px; align-items: center; }
+  .avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--verde); background: var(--menta); }
+  .resena-cab b { color: var(--tinta); display: block; }
+  .resena-cab span { font-size: .85rem; color: var(--suave); }
+  .resena h3 { margin: 0; font-size: 1.1rem; color: var(--tinta); }
+  .resena blockquote { margin: 0; color: var(--texto); font-size: .98rem; }
+  .resena blockquote p { margin: 0 0 10px; color: var(--texto); font-size: .98rem; }
+  .resena dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: .86rem; padding-top: 14px; border-top: 1px solid var(--linea); }
+  .resena dt { color: var(--suave); }
+  .resena dd { margin: 0; color: var(--tinta); font-weight: 600; }
+  .rejilla-resenas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cifras .wrap > div { grid-template-columns: repeat(2, 1fr); }
+    .cifras .item:nth-child(2) { border-right: 0; }
+    .cifras .item:nth-child(-n+2) { border-bottom: 1px solid var(--linea); }
+    .clientes-fila, .rejilla-resenas { grid-template-columns: minmax(0, 1fr); }
     .cta { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; }
     .cta .acciones { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
   }
@@ -162,6 +231,8 @@
     section { padding: 60px 0; }
     .hero { padding: 56px 0 64px; }
     .g4, .g3 { grid-template-columns: minmax(0, 1fr); }
+    .buscador { grid-template-columns: minmax(0, 1fr); }
+    .perfil-datos { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -174,6 +245,7 @@
     <nav>
       <a class="enlace" href="#servicios">Servicios</a>
       <a class="enlace" href="#rubros">Rubros</a>
+      <a class="enlace" href="#resenas">Reseñas</a>
       <a class="enlace" href="#como">Cómo trabajamos</a>
       <a class="boton" href="#contacto">Contáctanos</a>
     </nav>
@@ -187,32 +259,66 @@
     <div class="wrap">
       <div>
         <span class="etiqueta"><i></i>Sistemas hechos en Perú</span>
-        <h1>Sistemas que hacen <em>andar tu negocio</em></h1>
+        <h1>Encuentra el sistema ideal para <em>tu negocio</em></h1>
         <p class="lead">Facturación electrónica, avisos por WhatsApp y sistemas de ventas y administración para grifos, spas y gimnasios. Todo conectado y en la nube.</p>
-        <div class="acciones">
-          <a class="boton" href="#contacto">Quiero una demo</a>
-          <a class="boton claro" href="#servicios">Ver servicios</a>
+
+        <form class="buscador" id="buscador" aria-label="Buscar solución">
+          <label><span>Tu rubro</span>
+            <select id="f-rubro">
+              <option value="">Todos los rubros</option>
+              <option value="grifos">Grifos</option>
+              <option value="spas">Spas</option>
+              <option value="gimnasios">Gimnasios</option>
+            </select>
+          </label>
+          <label><span>Lo que necesitas</span>
+            <select id="f-servicio">
+              <option value="">Todos los servicios</option>
+              <option value="facturacion">Facturación electrónica</option>
+              <option value="whatsapp">Notificaciones por WhatsApp</option>
+              <option value="ventas">Sistemas de ventas</option>
+              <option value="admin">Administración y reportes</option>
+            </select>
+          </label>
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="populares">Populares:
+          <button class="chip" type="button" data-r="grifos" data-s="facturacion">Facturación para grifos</button>
+          <button class="chip" type="button" data-r="gimnasios" data-s="whatsapp">WhatsApp para gimnasios</button>
+          <button class="chip" type="button" data-r="spas" data-s="ventas">Ventas para spas</button>
         </div>
       </div>
 
-      <div class="panel" aria-hidden="true">
-        <div class="fila">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-          <div><b>Factura F001-00123</b><span>Enviada a SUNAT</span></div>
-          <div class="ok">Aceptada</div>
+      <aside class="perfil" aria-label="Perfil de PeruHub">
+        <div class="perfil-cab">
+          <img src="logo.svg" alt="Logo de PeruHub">
+          <div>
+            <h3>PeruHub <span class="insignia">Desarrollo a medida</span></h3>
+            <p>Perú · Sistemas para negocios</p>
+            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★ <span style="color:var(--suave);font-size:.85rem;letter-spacing:0">5.0 · 2 reseñas de clientes</span></div>
+          </div>
         </div>
-        <div class="fila">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></div>
-          <div><b>Aviso por WhatsApp</b><span>Cierre del día registrado</span></div>
-          <div class="ok">Enviado</div>
+        <div class="perfil-datos">
+          <div><b>4</b><span>negocios activos</span></div>
+          <div><b>SUNAT</b><span>integración directa</span></div>
+          <div><b>3</b><span>rubros atendidos</span></div>
         </div>
-        <div class="fila">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
-          <div><b>Ventas del día</b><span>Por estación y por turno</span></div>
-          <div class="ok">En vivo</div>
+        <div class="etiquetas">
+          <span>Facturación electrónica</span><span>WhatsApp</span><span>Punto de venta</span><span>Reportes</span><span>Nube</span>
         </div>
-      </div>
+        <a class="boton" href="#contacto" style="margin-top:20px;width:100%">Pedir una demo</a>
+      </aside>
     </div>
+  </div>
+
+  <!-- ===== Cifras ===== -->
+  <div class="cifras">
+    <div class="wrap"><div>
+      <div class="item"><b>4</b><span>negocios con sistema en producción</span></div>
+      <div class="item"><b>+2,000</b><span>comprobantes aceptados por SUNAT</span></div>
+      <div class="item"><b>3</b><span>estaciones de grifo conectadas</span></div>
+      <div class="item"><b>100%</b><span>en la nube, desde el celular</span></div>
+    </div></div>
   </div>
 
   <!-- ===== Servicios ===== -->
@@ -221,37 +327,42 @@
       <div class="titulo">
         <small>Servicios</small>
         <h2>Lo que hacemos por tu negocio</h2>
-        <p>Cuatro soluciones que funcionan solas o juntas, según lo que necesites hoy.</p>
+        <p>Cuatro soluciones que funcionan solas o juntas, según lo que necesites hoy. Filtra por rubro arriba para ver lo que aplica a tu negocio.</p>
       </div>
 
       <div class="rejilla g4">
-        <article class="tarjeta">
+        <article class="tarjeta serv" data-s="facturacion" data-r="grifos spas gimnasios">
+          <span class="etiqueta-tarjeta">Más pedido</span>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
           <h3>Facturación electrónica</h3>
           <p>Emite facturas, boletas y notas con envío automático a SUNAT, sin que tengas que hacer nada.</p>
           <ul><li>Factura, boleta y notas</li><li>PDF de cada comprobante</li><li>Resumen diario automático</li></ul>
         </article>
 
-        <article class="tarjeta">
+        <article class="tarjeta serv" data-s="whatsapp" data-r="grifos spas gimnasios">
+          <span class="etiqueta-tarjeta">Automático</span>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></div>
           <h3>Notificaciones por WhatsApp</h3>
           <p>Avisos y recordatorios a tus clientes y a tu equipo, con consentimiento y baja con un toque.</p>
           <ul><li>Comprobantes y recordatorios</li><li>Avisos de cierre y vencimiento</li><li>También por correo y Telegram</li></ul>
         </article>
 
-        <article class="tarjeta">
+        <article class="tarjeta serv" data-s="ventas" data-r="grifos spas gimnasios">
+          <span class="etiqueta-tarjeta">A medida</span>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21 8H6"/></svg></div>
           <h3>Sistemas de ventas</h3>
           <p>Punto de venta rápido, con caja, inventario y cierres de turno para que cada sol cuadre.</p>
           <ul><li>Caja y medios de pago</li><li>Productos y stock</li><li>Cierre de turno y de día</li></ul>
         </article>
 
-        <article class="tarjeta">
+        <article class="tarjeta serv" data-s="admin" data-r="grifos spas gimnasios">
+          <span class="etiqueta-tarjeta">Multi-sede</span>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
           <h3>Administración y reportes</h3>
           <p>Mira cómo va tu negocio desde cualquier lugar: ventas, compras, clientes y reportes listos.</p>
           <ul><li>Reportes por sede</li><li>Usuarios y permisos</li><li>Acceso desde el celular</li></ul>
         </article>
+        <p class="vacio" id="vacio" hidden>No encontramos una solución con ese filtro. <a href="#contacto" style="color:var(--verde);font-weight:600">Cuéntanos qué necesitas</a>.</p>
       </div>
     </div>
   </section>
@@ -266,25 +377,92 @@
       </div>
 
       <div class="rejilla g3">
+        <button class="tarjeta cat" type="button" data-r="grifos"><span class="emoji">⛽</span><div><b>Grifos</b><span>Turnos, estaciones y cierres</span></div><span class="flecha">→</span></button>
+        <button class="tarjeta cat" type="button" data-r="spas"><span class="emoji">💆</span><div><b>Spas</b><span>Citas, cabinas y clientes</span></div><span class="flecha">→</span></button>
+        <button class="tarjeta cat" type="button" data-r="gimnasios"><span class="emoji">🏋️</span><div><b>Gimnasios</b><span>Membresías y asistencia por QR</span></div><span class="flecha">→</span></button>
+      </div>
+
+      <div class="rejilla g3" style="margin-top:20px">
         <article class="tarjeta rubro">
-          <span class="emoji">⛽</span>
-          <h3>Grifos</h3>
+          <h3>⛽ Grifos</h3>
           <p>Control de ventas por turno y por estación, compras de combustible, cierres y facturación electrónica.</p>
           <ul><li>Cierres de turno y de día</li><li>Reportes por estación</li><li>Avisos al dueño y administradores</li></ul>
         </article>
-
         <article class="tarjeta rubro">
-          <span class="emoji">💆</span>
-          <h3>Spas</h3>
+          <h3>💆 Spas</h3>
           <p>Agenda de cabinas, clientes, servicios y productos, con cobro y comprobante en el mismo flujo.</p>
           <ul><li>Citas y cabinas</li><li>Ficha de clientes</li><li>Venta de servicios y productos</li></ul>
         </article>
-
         <article class="tarjeta rubro">
-          <span class="emoji">🏋️</span>
-          <h3>Gimnasios</h3>
+          <h3>🏋️ Gimnasios</h3>
           <p>Membresías, asistencia por QR, vencimientos y cumpleaños, con recordatorios automáticos por WhatsApp.</p>
           <ul><li>Membresías y renovaciones</li><li>Ingreso por QR</li><li>Recordatorios de vencimiento</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Clientes ===== -->
+  <section id="clientes" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Clientes</small>
+        <h2>Negocios que ya trabajan con PeruHub</h2>
+        <p>Sistemas funcionando todos los días, emitiendo comprobantes y cerrando turnos.</p>
+      </div>
+      <div class="clientes-fila">
+        <article class="tarjeta cliente"><div class="logo">GN</div><div><h3>Grupo Nonato</h3><p>Grifos Andahuasi, Chancayllo y Mala · Facturación electrónica y reportes por estación</p></div></article>
+        <article class="tarjeta cliente"><div class="logo">SP</div><div><h3>Spaxion</h3><p>Ventas, comprobantes electrónicos y administración</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reseñas ===== -->
+  <section id="resenas" class="resenas" style="margin-top:84px">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Reseñas</small>
+        <h2>Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="resumen-res">
+        <b>5.0</b>
+        <div><div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div><span>Basado en 2 reseñas de clientes</span></div>
+      </div>
+
+      <div class="rejilla rejilla-resenas">
+        <article class="tarjeta resena">
+          <div class="resena-cab">
+            <div class="avatar">HN</div>
+            <div><b>Henry Nonato</b><span>Gerente · Grupo Nonato (grifos)</span></div>
+          </div>
+          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <h3>“Tres estaciones, un solo control”</h3>
+          <blockquote>
+            <p>Manejamos tres grifos y necesitábamos que la facturación electrónica funcione sin que alguien esté pendiente todo el día. Con PeruHub los comprobantes salen a SUNAT solos y puedo revisar lo que vendió cada estación sin llamar a nadie.</p>
+            <p>Cuando hemos tenido una consulta o un detalle por corregir, nos atienden directo y sin rodeos. Se nota que conocen cómo trabaja un grifo.</p>
+          </blockquote>
+          <dl>
+            <dt>Servicio</dt><dd>Facturación electrónica y reportes</dd>
+            <dt>Rubro</dt><dd>Grifos · 3 estaciones</dd>
+            <dt>Valoración</dt><dd>Atención · Calidad · Cumplimiento</dd>
+          </dl>
+        </article>
+
+        <article class="tarjeta resena">
+          <div class="resena-cab">
+            <div class="avatar">EC</div>
+            <div><b>Evelyn Cruz</b><span>Gerenta · Spaxion</span></div>
+          </div>
+          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <h3>“Cobrar y facturar en el mismo paso”</h3>
+          <blockquote>
+            <p>Antes llevábamos las ventas y los comprobantes por separado y era fácil equivocarse. Hoy cobramos, se emite el comprobante y queda todo registrado en el mismo flujo.</p>
+            <p>El equipo de PeruHub nos acompañó en la puesta en marcha y sigue respondiendo cuando necesitamos algo. Es un sistema pensado para el día a día del negocio.</p>
+          </blockquote>
+          <dl>
+            <dt>Servicio</dt><dd>Sistema de ventas y facturación</dd>
+            <dt>Valoración</dt><dd>Atención · Calidad · Cumplimiento</dd>
+          </dl>
         </article>
       </div>
     </div>
@@ -353,6 +531,25 @@
     mail.href = "mailto:" + CONTACTO.correo + "?subject=" + encodeURIComponent("Consulta PeruHub");
     mail.hidden = false;
   }
+
+  // Filtro de soluciones por rubro y servicio
+  (function () {
+    var fr = document.getElementById("f-rubro"), fs = document.getElementById("f-servicio");
+    var tarjetas = document.querySelectorAll(".serv"), vacio = document.getElementById("vacio");
+    function filtrar() {
+      var n = 0;
+      tarjetas.forEach(function (t) {
+        var ok = (!fr.value || t.dataset.r.split(" ").indexOf(fr.value) > -1) && (!fs.value || t.dataset.s === fs.value);
+        t.classList.toggle("oculta", !ok); if (ok) n++;
+      });
+      vacio.hidden = n > 0;
+    }
+    function ir(r, s) { fr.value = r || ""; fs.value = s || ""; filtrar(); document.getElementById("servicios").scrollIntoView({ behavior: "smooth" }); }
+    document.getElementById("buscador").addEventListener("submit", function (e) { e.preventDefault(); ir(fr.value, fs.value); });
+    fr.addEventListener("change", filtrar); fs.addEventListener("change", filtrar);
+    document.querySelectorAll(".chip").forEach(function (c) { c.addEventListener("click", function () { ir(c.dataset.r, c.dataset.s); }); });
+    document.querySelectorAll(".cat").forEach(function (c) { c.addEventListener("click", function () { ir(c.dataset.r, ""); }); });
+  })();
 </script>
 </body>
 </html>
